@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">  
+    <title>Document</title>
+</head>
+<style>
+
+body {
+      font-family: "Silkscreen", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+    #wrapper {
+  max-width: 1050px;
+  margin: 60px auto 60px auto;
+  background-color: #DDD
+}
+#outer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+h1, h2  {
+  display: flex;
+  justify-content: center;
+}
+
+.itemwrapper {
+  width: 100%;
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+@media only screen and (max-width: 500px) {
+    #outer {
+        grid-template-columns: 1fr;
+    } 
+}
+</style>
+<body>
+  <div class="titulos">
+    <h1>Peter fashion</h1>
+    <h2>Apoya a la Peter con estas gafas</h2>
+    <h2>Haz clic sobre la imagen para probarte cada color</h2>
+  </div>
+    <div id="wrapper">
+  <div id="outer">
+    <div class="itemwrapper">
+      <a href="azul/index.html"><img src="render-azul.png" alt="bag" /></a>
+    </div>
+    <div class="itemwrapper">
+      <a href="rosa/index.html"><img src="imagen2.png" alt="pen" /></a>
+    </div>
+  </div>
+</div>
+<h2>Creditos: Isabel Marques</h2>
+</body>
+</html>
