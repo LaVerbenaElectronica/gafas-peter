@@ -6,27 +6,8 @@
     <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-face-aframe.prod.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", function () {
-            const list = ["glasses1", "glasses2", "hat1", "hat2", "earring"];
-            const visibles = [true, false, false, true, true];
-            const setVisible = (button, entities, visible) => {
-                if (visible) {
-                    button.classList.add("selected");
-                } else {
-                    button.classList.remove("selected");
-                }
-                entities.forEach((entity) => {
-                    entity.setAttribute("visible", visible);
-                });
-            }
-            list.forEach((item, index) => {
-                const button = document.querySelector("#" + item);
-                const entities = document.querySelectorAll("." + item + "-entity");
-                setVisible(button, entities, visibles[index]);
-                button.addEventListener('click', () => {
-                    visibles[index] = !visibles[index];
-                    setVisible(button, entities, visibles[index]);
-                });
-            });
+            let glasses = document.querySelectorAll(".glasses1-entity");
+            glasses[0].setAttribute("visible", true);
         })
     </script>
     <style>
@@ -64,26 +45,21 @@
 
 <body>
     <div class="example-container">
-        <div class="options-panel">
-            <img id="glasses1"
-                src="https://cdn.jsdelivr.net/gh/hiukim/mind-ar-js@1.2.5/examples/face-tracking/assets/glasses/thumbnail.png" />
-        </div>
         <a-scene mindar-face embedded color-space="sRGB" renderer="colorManagement: true, physicallyCorrectLights"
             vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
             <a-assets>
                 <a-asset-item id="headModel"
                     src="https://cdn.jsdelivr.net/gh/hiukim/mind-ar-js@1.2.5/examples/face-tracking/assets/sparkar/headOccluder.glb"></a-asset-item>
-                <a-asset-item id="glassesModel"
-                    src="https://cdn.jsdelivr.net/gh/hiukim/mind-ar-js@1.2.5/examples/face-tracking/assets/glasses/scene.gltf"></a-asset-item>
+                <a-asset-item id="glassesModel" src="gafas_azules.glb"></a-asset-item>
             </a-assets>
             <a-camera active="false" position="0 0 0"></a-camera>
             <!-- head occluder -->
             <a-entity mindar-face-target="anchorIndex: 168">
                 <a-gltf-model mindar-face-occluder position="0 -0.3 0.15" rotation="0 0 0" scale="0.065 0.065 0.065"
                     src="#headModel"></a-gltf-model>
-            </a-entity>y>
+            </a-entity>
             <a-entity mindar-face-target="anchorIndex: 168">
-                <a-gltf-model rotation="0 -0 0" position="0 0 0" scale="0.01 0.01 0.01" src="#glassesModel"
+                <a-gltf-model rotation="-90 90 0" position="0 0.3 0" scale="0.018 0.018 0.018" src="#glassesModel"
                     class="glasses1-entity" visible="false"></a-gltf-model>
             </a-entity>
         </a-scene>
